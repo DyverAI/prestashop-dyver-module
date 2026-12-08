@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# Checks every PHP file parses on PHP 7.4, the oldest PHP a PrestaShop 8 shop runs this module on.
+set -e
+cd "$(dirname "$0")/.."
+exec docker run --rm -v "$PWD:/module:ro" -w /module php:7.4-cli sh -c \
+  'status=0; for f in $(find . -name "*.php" -not -path "./vendor/*"); do php -l "$f" >/dev/null || status=1; done; exit $status'

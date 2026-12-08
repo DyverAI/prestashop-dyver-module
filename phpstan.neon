@@ -1,0 +1,14 @@
+includes:
+  - %currentWorkingDirectory%/vendor/prestashop/php-dev-tools/phpstan/ps-module-extension.neon
+
+parameters:
+  level: max
+  # PHP 7.4 syntax is checked by bin/lint; PHPStan reads PrestaShop 9's vendor docblocks as PHP 8 code.
+  phpVersion: 80100
+  paths:
+    - dyver.php
+    - controllers
+    - src
+  excludePaths:
+    - '*/index.php'
+  tmpDir: /tmp/phpstan-dyver

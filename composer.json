@@ -1,0 +1,49 @@
+{
+  "name": "dyver/prestashop-dyver-module",
+  "description": "Connects a PrestaShop shop to Dyver, which writes enriched product data into it.",
+  "type": "prestashop-module",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Dyver",
+      "homepage": "https://dyver.ai"
+    }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "prestashop/module-lib-mbo-installer": "^3.0",
+    "segmentio/analytics-php": "^3.9"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.64",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^9.6",
+    "prestashop/autoindex": "^2.1",
+    "prestashop/header-stamp": "^3.1",
+    "prestashop/php-dev-tools": "^5.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Dyver\\Module\\Dyver\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Dyver\\Module\\Dyver\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "prepend-autoloader": false,
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "platform": {
+      "php": "7.4.33"
+    }
+  },
+  "scripts": {
+    "autoindex": "autoindex prestashop:add:index . --exclude=vendor,tests,bin,manual,.git",
+    "license-header": "header-stamp --license=.license-header.txt --exclude=vendor,bin,node_modules --extensions=php,twig --header-discrimination-string='Dyver Technologies Inc.'"
+  }
+}

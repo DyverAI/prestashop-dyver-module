@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# Analyses the module against the demo shop's PrestaShop (start it with `docker/dev up prestashop`), as
+# prestashop/php-dev-tools expects: _PS_ROOT_DIR_ points at a PrestaShop install.
+set -e
+exec docker exec -w /var/www/html/modules/dyver -e _PS_ROOT_DIR_=/var/www/html dyver-prestashop-1 \
+  php -d memory_limit=1G vendor/bin/phpstan analyse --configuration=phpstan.neon "$@"

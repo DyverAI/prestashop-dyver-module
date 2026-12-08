@@ -1,0 +1,29 @@
+{#
+ # This source file is subject to the MIT License that is bundled with this module in the file LICENSE.
+ #
+ # @author    Dyver Technologies Inc.
+ # @copyright Since 2026 Dyver Technologies Inc.
+ # @license   https://opensource.org/licenses/MIT MIT License
+ #}
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-xl-8">
+      <div id="cdc-container" data-testid="dyver-dependencies"></div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  <script src="https://assets.prestashop3.com/dst/mbo/v1/mbo-cdc-dependencies-resolver.umd.js"></script>
+  <script>
+    window.mboCdcDependencyResolver.render(
+      Object.assign({{ dependencies|json_encode|raw }}, {
+        onDependenciesResolved: function () { location.reload(); },
+      }),
+      '#cdc-container'
+    );
+  </script>
+{% endblock %}

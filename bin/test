@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# Unit tests; they need no PrestaShop.
+set -e
+cd "$(dirname "$0")/.."
+exec php vendor/bin/phpunit "$@"

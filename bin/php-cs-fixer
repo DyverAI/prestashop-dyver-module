@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# Checks PrestaShop's coding standard; `bin/php-cs-fixer fix` applies it.
+set -e
+cd "$(dirname "$0")/.."
+if [ "$1" = fix ]; then
+  shift
+  exec php vendor/bin/php-cs-fixer fix "$@"
+fi
+exec php vendor/bin/php-cs-fixer fix --dry-run --diff "$@"

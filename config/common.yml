@@ -1,0 +1,68 @@
+# Shared by the Symfony, admin and front containers. Positional arguments only: the front container
+# does not resolve named ones.
+services:
+  _defaults:
+    public: true
+
+  Dyver\Module\Dyver\ShopContext:
+    class: Dyver\Module\Dyver\ShopContext
+    arguments:
+      - '@prestashop.adapter.legacy.context'
+
+  Dyver\Module\Dyver\Connection\SecretBox:
+    class: Dyver\Module\Dyver\Connection\SecretBox
+
+  Dyver\Module\Dyver\Connection\ConnectionStore:
+    class: Dyver\Module\Dyver\Connection\ConnectionStore
+    arguments:
+      - '@Dyver\Module\Dyver\Connection\SecretBox'
+      - '@Dyver\Module\Dyver\ShopContext'
+
+  Dyver\Module\Dyver\Connection\StoreIdentity:
+    class: Dyver\Module\Dyver\Connection\StoreIdentity
+    arguments:
+      - '@Dyver\Module\Dyver\ShopContext'
+
+  Dyver\Module\Dyver\Connection\DyverClient:
+    class: Dyver\Module\Dyver\Connection\DyverClient
+    factory: ['Dyver\Module\Dyver\Connection\DyverClient', 'fromEnvironment']
+
+  Dyver\Module\Dyver\Security\RequestGuard:
+    class: Dyver\Module\Dyver\Security\RequestGuard
+    arguments:
+      - '@Dyver\Module\Dyver\Connection\ConnectionStore'
+
+  Dyver\Module\Dyver\Catalog\ShopLanguages:
+    class: Dyver\Module\Dyver\Catalog\ShopLanguages
+    arguments:
+      - '@Dyver\Module\Dyver\ShopContext'
+
+  Dyver\Module\Dyver\Catalog\StoreReader:
+    class: Dyver\Module\Dyver\Catalog\StoreReader
+    arguments:
+      - '@Dyver\Module\Dyver\Catalog\ShopLanguages'
+      - '@Dyver\Module\Dyver\ShopContext'
+
+  Dyver\Module\Dyver\Catalog\CategoryReader:
+    class: Dyver\Module\Dyver\Catalog\CategoryReader
+    arguments:
+      - '@Dyver\Module\Dyver\ShopContext'
+
+  Dyver\Module\Dyver\Catalog\SchemaReader:
+    class: Dyver\Module\Dyver\Catalog\SchemaReader
+    arguments:
+      - '@Dyver\Module\Dyver\Catalog\ShopLanguages'
+      - '@Dyver\Module\Dyver\Catalog\CategoryReader'
+
+  Dyver\Module\Dyver\Catalog\Upsert\ImageImporter:
+    class: Dyver\Module\Dyver\Catalog\Upsert\ImageImporter
+
+  Dyver\Module\Dyver\Catalog\Upsert\ProductUpserter:
+    class: Dyver\Module\Dyver\Catalog\Upsert\ProductUpserter
+    arguments:
+      - '@Dyver\Module\Dyver\Catalog\ShopLanguages'
+      - '@Dyver\Module\Dyver\Catalog\CategoryReader'
+      - '@Dyver\Module\Dyver\Catalog\Upsert\ImageImporter'
+
+  Dyver\Module\Dyver\Catalog\DyverProducts:
+    class: Dyver\Module\Dyver\Catalog\DyverProducts

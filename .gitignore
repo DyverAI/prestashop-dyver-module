@@ -1,0 +1,7 @@
+/vendor/
+/config.xml
+/config_*.xml
+/.php-cs-fixer.cache
+/.phpunit.result.cache
+/composer.lock
+/dist/

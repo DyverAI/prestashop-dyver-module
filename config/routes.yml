@@ -1,0 +1,21 @@
+dyver_connection:
+  path: /dyver/connection
+  methods: [GET]
+  defaults:
+    _controller: 'Dyver\Module\Dyver\Controller\Admin\ConnectionController::indexAction'
+    _legacy_controller: AdminDyverConnection
+    _legacy_link: AdminDyverConnection
+
+dyver_connection_connect:
+  path: /dyver/connection/connect
+  methods: [POST]
+  defaults:
+    _controller: 'Dyver\Module\Dyver\Controller\Admin\ConnectionController::connectAction'
+    _legacy_controller: AdminDyverConnection
+
+dyver_connection_disconnect:
+  path: /dyver/connection/disconnect
+  methods: [POST]
+  defaults:
+    _controller: 'Dyver\Module\Dyver\Controller\Admin\ConnectionController::disconnectAction'
+    _legacy_controller: AdminDyverConnection

@@ -1,0 +1,13 @@
+imports:
+  - { resource: ./common.yml }
+
+services:
+  Dyver\Module\Dyver\Install\Dependencies:
+    class: Dyver\Module\Dyver\Install\Dependencies
+
+  Dyver\Module\Dyver\Controller\Admin\ConnectionController:
+    class: Dyver\Module\Dyver\Controller\Admin\ConnectionController
+    autowire: true
+    autoconfigure: true
+    public: true
+    tags: ['controller.service_arguments']

@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+# Builds the release zip: tracked and new files minus development ones, with production dependencies only.
+set -e
+cd "$(dirname "$0")/.."
+OUT="${1:-$PWD/dist}"
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+mkdir -p "$STAGE/dyver" "$OUT"
+git ls-files -co --exclude-standard . \
+  | grep -Ev '^(tests/|bin/|manual/|dist/|\.php-cs-fixer|\.license-header|phpstan\.neon|phpunit\.xml\.dist|\.gitignore|\.phpunit)' \
+  | rsync -a --files-from=- . "$STAGE/dyver/"
+(cd "$STAGE/dyver" && composer install --no-dev --optimize-autoloader --no-interaction -q && rm -f composer.lock)
+find "$STAGE/dyver/vendor" -mindepth 3 -maxdepth 3 \( -name tests -o -name '.*' \) -type d -exec rm -rf {} +
+find "$STAGE/dyver/vendor" -mindepth 3 -maxdepth 3 -type f \( -name 'phpunit.xml*' -o -name 'phpstan.neon*' -o -name '.php-cs-fixer*' -o -name '.editorconfig' -o -name '.gitattributes' -o -name 'Makefile' \) -delete
+vendor/bin/autoindex prestashop:add:index "$STAGE/dyver/vendor" >/dev/null 2>&1
+cp index.php "$STAGE/dyver/vendor/index.php"
+rm -f "$OUT/dyver.zip"
+(cd "$STAGE" && zip -qr "$OUT/dyver.zip" dyver)
+echo "$OUT/dyver.zip"

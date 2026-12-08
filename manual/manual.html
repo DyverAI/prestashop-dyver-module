@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dyver for PrestaShop: user guide</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  body { font: 10.5pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1b1b1f; }
+  h1 { font-size: 22pt; margin: 0 0 4pt; }
+  .sub { color: #5b5b66; margin: 0 0 18pt; }
+  h2 { font-size: 13.5pt; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 1px solid #ddd; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p, li { margin: 0 0 5pt; }
+  ol, ul { padding-left: 18pt; margin: 0 0 8pt; }
+  code { font: 9.5pt Menlo, monospace; background: #f3f3f5; padding: 0 3pt; border-radius: 3px; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+  figcaption { font-size: 9pt; color: #5b5b66; margin-top: 3pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 1px solid #e4e4e8; }
+  th { background: #f6f6f8; }
+  figure.narrow img { width: 62%; }
+</style>
+</head>
+<body>
+
+<h1>Dyver for PrestaShop</h1>
+<p class="sub">User guide for version 0.1.0 · PrestaShop 8.0 to 9.x · PHP 7.4 or later</p>
+
+<h2>What the module does</h2>
+<p>Dyver enriches product data: titles, descriptions, features, brands, identifiers and images. This module connects your shop to your Dyver account so that Dyver can:</p>
+<ul>
+  <li>read your categories, features (with their values) and attribute groups, and build one product template per category;</li>
+  <li>write enriched products back into your shop, in every language the shop uses.</li>
+</ul>
+<p>The module never changes prices, stock, carriers or taxes. New products arrive <strong>disabled, at price zero and without stock</strong>, so nothing appears in your storefront until you review and enable it.</p>
+
+<h2>Before you start</h2>
+<ul>
+  <li>A Dyver account with access to <em>My Account › Channels</em>.</li>
+  <li>PrestaShop 8.0 to 9.x on PHP 7.4 or later, with the PHP extensions <code>curl</code> and <code>json</code>.</li>
+  <li>Your shop must be reachable from the internet over its public address. Dyver calls the shop to read its catalog structure and to send products.</li>
+  <li>The modules <strong>PrestaShop Account</strong> and <strong>PrestaShop EventBus</strong>. If either is missing, the module offers to install it for you (see step 2).</li>
+</ul>
+
+<h2>Installation</h2>
+<h3>1. Upload the module</h3>
+<p>In your back office, open <em>Modules › Module Manager</em>, click <em>Upload a module</em> and select the <code>dyver.zip</code> file. When the installation finishes, a new entry <em>Dyver</em> appears under <em>Catalog</em>.</p>
+
+<h3>2. Install the required PrestaShop modules</h3>
+<p>Open <em>Catalog › Dyver</em>. If PrestaShop Account or PrestaShop EventBus is not installed or not enabled yet, the page lists what is missing. Click <em>Authorize and continue</em>; PrestaShop installs and enables them, then the Dyver page opens.</p>
+<figure class="narrow"><img src="deps-widget.png" alt=""><figcaption>Shown only while a required module is missing or disabled.</figcaption></figure>
+
+<h2>Connecting the shop</h2>
+<ol>
+  <li>In Dyver, open <em>My Account › Channels</em> and click <em>Create connection key</em> under PrestaShop. Copy the key. It works once and expires after a short time.</li>
+  <li>In your back office, open <em>Catalog › Dyver</em> and paste the key into <em>Connection key</em>.</li>
+  <li>Check <em>Shop URL</em>. It is filled in with your shop's address; change it only if Dyver must reach the shop on another public address.</li>
+  <li>Click <em>Connect</em>. Dyver calls the shop back on that address before it accepts the connection, so the shop must be online and reachable.</li>
+</ol>
+<figure><img src="connect-form.png" alt=""><figcaption>The connection form under Catalog › Dyver.</figcaption></figure>
+<p>Once connected, the page shows the Dyver account the shop belongs to, the shop's languages, when Dyver last called the shop, how many products Dyver has sent and how many it refused, and the most recent products with links to edit them.</p>
+<figure><img src="connected.png" alt=""><figcaption>A connected shop.</figcaption></figure>
+<p>Dyver writes your main language and translates into the shop's other languages. In Dyver you can now build workflows on your shop's categories and send finished products to the shop, by hand or automatically for products that pass review.</p>
+
+<h3>Multistore</h3>
+<p>With multistore enabled, each shop connects on its own: pick one shop in the shop selector at the top of the back office, then connect it with its own key.</p>
+
+<h2>What Dyver writes into your shop</h2>
+<table>
+  <tr><th>Writes</th><th>Never writes</th></tr>
+  <tr>
+    <td>Name, short description, description, friendly URL, meta title and meta description, in every language; brand; EAN-13 and MPN; feature values; categories; combinations (by reference); product images.</td>
+    <td>Prices, stock, carriers, taxes, orders, customers.</td>
+  </tr>
+</table>
+<ul>
+  <li><strong>Matching.</strong> Products are matched by their <em>reference</em>. A product with a reference Dyver does not know is created; an existing one is updated. If two products share a reference, Dyver refuses the product until each has its own.</li>
+  <li><strong>New products</strong> are created disabled, at price zero and without stock.</li>
+  <li><strong>Images.</strong> When Dyver sends images for a product, they replace the product's current images, including ones you uploaded. A product sent without images keeps its own. Images are downloaded only from public internet addresses, at most 15 MB each, within 20 seconds each and 120 seconds per batch.</li>
+  <li><strong>Refused products.</strong> If a product cannot be saved, for example because its category was deleted from the shop, Dyver shows the reason next to the product and counts it under <em>Refused</em>.</li>
+</ul>
+
+<h2>Disconnecting and uninstalling</h2>
+<ul>
+  <li><strong>Disconnect</strong> on the Dyver page stops Dyver from sending products to this shop and tells Dyver about it. Products already sent stay in the shop. To connect again, create a new key in Dyver.</li>
+  <li><strong>Uninstalling</strong> the module removes its settings and its table. Products Dyver already sent stay in the shop.</li>
+</ul>
+
+<h2>Security and data</h2>
+<ul>
+  <li>Every call between Dyver and the shop is signed with a secret created for this shop when it connects. The shop stores the secret encrypted, rejects unsigned or replayed calls, and accepts a call only within five minutes of its signature.</li>
+  <li>Dyver receives the shop's address, its PrestaShop version, its languages, its categories, features and attribute groups, and the references and names of the products it sent. It receives no customer, order or payment data.</li>
+  <li>As a PrestaShop partner module, the module tells PrestaShop when it is installed, uninstalled, enabled, disabled, upgraded or connected. Each event carries only the shop's address and its PrestaShop, PHP and module versions.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>The connection fails right after clicking <em>Connect</em>.</td><td>The key may be used or expired: create a new one in Dyver. Check that <em>Shop URL</em> is your shop's public address and that the shop is reachable from the internet, without a password, maintenance mode or firewall in front of it.</td></tr>
+  <tr><td>"The form expired; open the page again and retry."</td><td>Reload the page and connect again.</td></tr>
+  <tr><td>The Dyver page asks to install PrestaShop Account or EventBus.</td><td>Click <em>Authorize and continue</em>. If it fails, install or enable the module from <em>Modules › Module Manager</em>.</td></tr>
+  <tr><td>A product is refused.</td><td>Read the reason shown in Dyver, fix it in the shop (for example give two products different references), then send the product again from Dyver.</td></tr>
+  <tr><td>An image is missing on a product.</td><td>The image address was not public, too large or too slow. The product itself was saved; Dyver shows a warning next to it.</td></tr>
+</table>
+
+<h2>Support</h2>
+<p>Contact us through the PrestaShop Marketplace page of the module.</p>
+
+</body>
+</html>

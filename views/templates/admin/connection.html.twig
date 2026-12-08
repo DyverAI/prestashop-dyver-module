@@ -1,0 +1,145 @@
+{#
+ # This source file is subject to the MIT License that is bundled with this module in the file LICENSE.
+ #
+ # @author    Dyver Technologies Inc.
+ # @copyright Since 2026 Dyver Technologies Inc.
+ # @license   https://opensource.org/licenses/MIT MIT License
+ #}
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% set domain = 'Modules.Dyver.Admin' %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-xl-8">
+      <p class="text-muted">{{ 'Dyver writes enriched product texts, features and images into this shop. New products arrive disabled, without price or stock, for you to review.'|trans({}, domain) }}</p>
+
+      {% if not singleShop %}
+        <div class="alert alert-info" role="alert">
+          <p class="alert-text">{{ 'Each shop connects to Dyver on its own. Choose one shop in the shop selector at the top to connect it.'|trans({}, domain) }}</p>
+        </div>
+      {% elseif connection %}
+        <div class="card" data-testid="dyver-connected">
+          <h3 class="card-header">
+            <i class="material-icons text-success">check_circle</i>
+            {{ 'Connected to Dyver for %customer%'|trans({'%customer%': connection.customerName}, domain) }}
+          </h3>
+          <div class="card-body">
+            <dl class="row mb-0">
+              <dt class="col-sm-4">{{ 'Shop URL'|trans({}, domain) }}</dt>
+              <dd class="col-sm-8">{{ connection.storeUrl }}</dd>
+              <dt class="col-sm-4">{{ 'Languages'|trans({}, domain) }}</dt>
+              <dd class="col-sm-8">
+                {% for language in languages %}
+                  {{ language.name }}{% if language.main %} <span class="text-muted">({{ 'main, Dyver writes it and translates the others'|trans({}, domain) }})</span>{% endif %}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+              </dd>
+              <dt class="col-sm-4">{{ 'Connected on'|trans({}, domain) }}</dt>
+              <dd class="col-sm-8">{{ connection.connectedAt }}</dd>
+              <dt class="col-sm-4">{{ 'Last call from Dyver'|trans({}, domain) }}</dt>
+              <dd class="col-sm-8">{{ connection.lastRequestAt ?: 'Never'|trans({}, domain) }}</dd>
+            </dl>
+          </div>
+          {% if stats %}
+            <div class="card-body border-top">
+              <div class="row text-center">
+                <div class="col">
+                  <div class="h2 mb-0" data-testid="dyver-products">{{ stats.products.accepted }}</div>
+                  <div class="text-muted">{{ 'Products from Dyver'|trans({}, domain) }}</div>
+                </div>
+                <div class="col">
+                  <div class="h2 mb-0 {{ stats.products.refused ? 'text-danger' }}">{{ stats.products.refused }}</div>
+                  <div class="text-muted">{{ 'Refused'|trans({}, domain) }}</div>
+                </div>
+                {% if stats.products.pending %}
+                  <div class="col">
+                    <div class="h2 mb-0">{{ stats.products.pending }}</div>
+                    <div class="text-muted">{{ 'Waiting for the shop'|trans({}, domain) }}</div>
+                  </div>
+                {% endif %}
+              </div>
+              <p class="text-muted text-center small mt-3 mb-0">
+                {{ 'Last product sent: %date%'|trans({'%date%': stats.lastPushedAt ? stats.lastPushedAt|date('Y-m-d H:i') : 'none yet'|trans({}, domain)}, domain) }}
+              </p>
+            </div>
+            {% if stats.recent is not empty %}
+              <div class="card-body border-top p-0">
+                <table class="table mb-0" data-testid="dyver-recent">
+                  <thead>
+                    <tr>
+                      <th>{{ 'Product'|trans({}, domain) }}</th>
+                      <th>{{ 'Reference'|trans({}, domain) }}</th>
+                      <th>{{ 'Status'|trans({}, domain) }}</th>
+                      <th>{{ 'Sent'|trans({}, domain) }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for push in stats.recent %}
+                      <tr>
+                        <td>
+                          {% if push.editLink %}
+                            <a href="{{ push.editLink }}">{{ push.name ?: push.key }}</a>
+                          {% else %}
+                            <span class="text-muted">{{ 'Not created'|trans({}, domain) }}</span>
+                          {% endif %}
+                        </td>
+                        <td><code>{{ push.key }}</code></td>
+                        <td>
+                          {% if push.state == 'refused' %}
+                            <span class="badge badge-danger">{{ 'Refused'|trans({}, domain) }}</span>
+                            <div class="small text-danger mt-1">{{ push.reasons|first }}</div>
+                          {% elseif push.state == 'pending' %}
+                            <span class="badge badge-secondary">{{ 'Waiting'|trans({}, domain) }}</span>
+                          {% elseif push.active %}
+                            <span class="badge badge-success">{{ 'Enabled'|trans({}, domain) }}</span>
+                          {% else %}
+                            <span class="badge badge-warning">{{ 'Disabled'|trans({}, domain) }}</span>
+                          {% endif %}
+                        </td>
+                        <td class="text-muted">{{ push.pushedAt|date('Y-m-d H:i') }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+          {% elseif statsError %}
+            <div class="card-body border-top text-muted">
+              {{ 'Dyver could not be reached for what it sent: %reason%'|trans({'%reason%': statsError}, domain) }}
+            </div>
+          {% endif %}
+          <div class="card-footer">
+            <form method="post" action="{{ path('dyver_connection_disconnect') }}">
+              <input type="hidden" name="_csrf" value="{{ csrf_token('dyver_disconnect') }}">
+              <button type="submit" class="btn btn-outline-danger">{{ 'Disconnect'|trans({}, domain) }}</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <form class="card" method="post" action="{{ path('dyver_connection_connect') }}" data-testid="dyver-connect-form">
+          <h3 class="card-header">{{ 'Connect this shop to Dyver'|trans({}, domain) }}</h3>
+          <div class="card-body">
+            <ol>
+              <li>{{ 'In Dyver, open My Account › Channels and click Create connection key under PrestaShop.'|trans({}, domain) }}</li>
+              <li>{{ 'Paste the key below and click Connect. Dyver then calls this shop back to check it can reach it.'|trans({}, domain) }}</li>
+            </ol>
+            <div class="form-group">
+              <label class="form-control-label" for="dyver_key">{{ 'Connection key'|trans({}, domain) }}</label>
+              <input class="form-control" id="dyver_key" name="key" required autocomplete="off" placeholder="dyv_conn_…">
+            </div>
+            <div class="form-group mb-0">
+              <label class="form-control-label" for="dyver_store_url">{{ 'Shop URL'|trans({}, domain) }}</label>
+              <input class="form-control" id="dyver_store_url" name="store_url" required value="{{ suggestedStoreUrl }}">
+              <small class="form-text text-muted">{{ 'The address Dyver uses to reach this shop. It must be reachable from the internet.'|trans({}, domain) }}</small>
+            </div>
+            <input type="hidden" name="_csrf" value="{{ csrf_token('dyver_connect') }}">
+          </div>
+          <div class="card-footer d-flex justify-content-between align-items-center">
+            <small class="text-muted">{{ 'Dyver: %url%'|trans({'%url%': dyverUrl}, domain) }}</small>
+            <button type="submit" class="btn btn-primary">{{ 'Connect'|trans({}, domain) }}</button>
+          </div>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

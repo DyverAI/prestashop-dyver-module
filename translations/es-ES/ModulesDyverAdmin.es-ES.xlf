@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="dyver" source-language="en-US" target-language="es-ES" datatype="plaintext">
+    <body>
+      <trans-unit id="9d5e5ce30f271c7968574ffa790d8d21">
+        <source>Dyver</source>
+        <target>Dyver</target>
+      </trans-unit>
+      <trans-unit id="fd14ce369617d2875bd25291cc0e915b">
+        <source>Connects this shop to Dyver, which writes enriched product texts, features and images into it.</source>
+        <target>Conecta esta tienda con Dyver, que escribe en ella textos, características e imágenes de producto enriquecidos.</target>
+      </trans-unit>
+      <trans-unit id="afda5c21fe47f471cb94afa6c8da07b3">
+        <source>Dyver will no longer be able to send products to this shop. Products it already sent stay.</source>
+        <target>Dyver ya no podrá enviar productos a esta tienda. Los productos que ya envió se mantienen.</target>
+      </trans-unit>
+      <trans-unit id="64c66c659170ce90c632a0275e74c97d">
+        <source>The form expired; open the page again and retry.</source>
+        <target>El formulario ha caducado; vuelve a abrir la página e inténtalo de nuevo.</target>
+      </trans-unit>
+      <trans-unit id="c74e5c20146e889d1a6ff0259b0bd928">
+        <source>Connected to Dyver for %customer%.</source>
+        <target>Conectada a Dyver para %customer%.</target>
+      </trans-unit>
+      <trans-unit id="cd4f77a644af51e4cbe6dc93f81f9863">
+        <source>This shop is no longer connected to Dyver.</source>
+        <target>Esta tienda ya no está conectada a Dyver.</target>
+      </trans-unit>
+      <trans-unit id="98f4ad28aa29181bb04314ed54a70e23">
+        <source>Dyver could not be told: %error% Disconnect the shop in Dyver as well.</source>
+        <target>No se pudo avisar a Dyver: %error% Desconecta también la tienda en Dyver.</target>
+      </trans-unit>
+      <trans-unit id="a06d3babf82a0028d50d6d80c3b28a49">
+        <source>The shop could not connect to Dyver: %reason%</source>
+        <target>La tienda no pudo conectarse a Dyver: %reason%</target>
+      </trans-unit>
+      <trans-unit id="3294da4d17e7026e130291c86ad2e0d6">
+        <source>Dyver writes enriched product texts, features and images into this shop. New products arrive disabled, without price or stock, for you to review.</source>
+        <target>Dyver escribe en esta tienda textos, características e imágenes de producto enriquecidos. Los productos nuevos llegan desactivados, sin precio ni stock, para que los revises.</target>
+      </trans-unit>
+      <trans-unit id="bf5af025c3da5066f6b9aec57d73450c">
+        <source>Each shop connects to Dyver on its own. Choose one shop in the shop selector at the top to connect it.</source>
+        <target>Cada tienda se conecta a Dyver por separado. Elige una tienda en el selector de tiendas de arriba para conectarla.</target>
+      </trans-unit>
+      <trans-unit id="480aaba553b40689f1d6a0229d21ddaf">
+        <source>Connected to Dyver for %customer%</source>
+        <target>Conectada a Dyver para %customer%</target>
+      </trans-unit>
+      <trans-unit id="37d00f4554dc3c0baeb34a9c22d787d9">
+        <source>Shop URL</source>
+        <target>URL de la tienda</target>
+      </trans-unit>
+      <trans-unit id="3a08e2e340ab29fd9263af48193cbf8e">
+        <source>Languages</source>
+        <target>Idiomas</target>
+      </trans-unit>
+      <trans-unit id="8448af79aa78242d1e480d37c8b3e8cc">
+        <source>main, Dyver writes it and translates the others</source>
+        <target>principal, Dyver lo escribe y traduce los demás</target>
+      </trans-unit>
+      <trans-unit id="424cc862628b57666b6a1bf9e3d8a327">
+        <source>Connected on</source>
+        <target>Conectada el</target>
+      </trans-unit>
+      <trans-unit id="e95088911c23a549db6dd4c0d0cbe88f">
+        <source>Last call from Dyver</source>
+        <target>Última llamada de Dyver</target>
+      </trans-unit>
+      <trans-unit id="6e7b34fa59e1bd229b207892956dc41c">
+        <source>Never</source>
+        <target>Nunca</target>
+      </trans-unit>
+      <trans-unit id="ac0d33a9f9d297ee4b3268cd333fbff6">
+        <source>Products from Dyver</source>
+        <target>Productos de Dyver</target>
+      </trans-unit>
+      <trans-unit id="f48b206184b7442983452ea4c3e88a3a">
+        <source>Refused</source>
+        <target>Rechazados</target>
+      </trans-unit>
+      <trans-unit id="935ea245bca93e5c744dfed655563dab">
+        <source>Waiting for the shop</source>
+        <target>Esperando a la tienda</target>
+      </trans-unit>
+      <trans-unit id="8c09375c6868a7de835dbf93ac8dde01">
+        <source>Last product sent: %date%</source>
+        <target>Último producto enviado: %date%</target>
+      </trans-unit>
+      <trans-unit id="f0cb0fabf714ae20dcb5f166b045e386">
+        <source>none yet</source>
+        <target>ninguno todavía</target>
+      </trans-unit>
+      <trans-unit id="deb10517653c255364175796ace3553f">
+        <source>Product</source>
+        <target>Producto</target>
+      </trans-unit>
+      <trans-unit id="63d5049791d9d79d86e9a108b0a999ca">
+        <source>Reference</source>
+        <target>Referencia</target>
+      </trans-unit>
+      <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
+        <source>Status</source>
+        <target>Estado</target>
+      </trans-unit>
+      <trans-unit id="7f8c0283f16925caed8e632086b81b9c">
+        <source>Sent</source>
+        <target>Enviado</target>
+      </trans-unit>
+      <trans-unit id="6ae2d6552c14b785c1dcda0368f60961">
+        <source>Not created</source>
+        <target>No creado</target>
+      </trans-unit>
+      <trans-unit id="5706de961fb376d701be6e7762d8b09c">
+        <source>Waiting</source>
+        <target>En espera</target>
+      </trans-unit>
+      <trans-unit id="00d23a76e43b46dae9ec7aa9dcbebb32">
+        <source>Enabled</source>
+        <target>Activado</target>
+      </trans-unit>
+      <trans-unit id="b9f5c797ebbf55adccdd8539a65a0241">
+        <source>Disabled</source>
+        <target>Desactivado</target>
+      </trans-unit>
+      <trans-unit id="876c6f3b3ead21313eca8e82ca90323a">
+        <source>Dyver could not be reached for what it sent: %reason%</source>
+        <target>No se pudo contactar con Dyver para ver lo que envió: %reason%</target>
+      </trans-unit>
+      <trans-unit id="42ae25231906c83927831e0ef7c317ac">
+        <source>Disconnect</source>
+        <target>Desconectar</target>
+      </trans-unit>
+      <trans-unit id="d36214cbae99b00aea3e875f18767d52">
+        <source>Connect this shop to Dyver</source>
+        <target>Conectar esta tienda con Dyver</target>
+      </trans-unit>
+      <trans-unit id="0b205aa66dfb0792e11fa70c53c50040">
+        <source>In Dyver, open My Account › Channels and click Create connection key under PrestaShop.</source>
+        <target>En Dyver, abre My Account › Channels y haz clic en Create connection key en PrestaShop.</target>
+      </trans-unit>
+      <trans-unit id="b87ee294bf25bc1cb17863e6e9ca4efe">
+        <source>Paste the key below and click Connect. Dyver then calls this shop back to check it can reach it.</source>
+        <target>Pega la clave abajo y haz clic en Conectar. Después, Dyver llama a esta tienda para comprobar que puede llegar a ella.</target>
+      </trans-unit>
+      <trans-unit id="536d3eb80dc51583345eb1c7cab06bee">
+        <source>Connection key</source>
+        <target>Clave de conexión</target>
+      </trans-unit>
+      <trans-unit id="2b63fa3bdfd009034a0d1687fbf8cdc5">
+        <source>The address Dyver uses to reach this shop. It must be reachable from the internet.</source>
+        <target>La dirección que Dyver usa para llegar a esta tienda. Debe ser accesible desde Internet.</target>
+      </trans-unit>
+      <trans-unit id="22901321b98e3d803848ef1f1971ea01">
+        <source>Dyver: %url%</source>
+        <target>Dyver: %url%</target>
+      </trans-unit>
+      <trans-unit id="49ab28040dfa07f53544970c6d147e1e">
+        <source>Connect</source>
+        <target>Conectar</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
